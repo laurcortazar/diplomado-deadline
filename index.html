@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cuenta regresiva - Diplomado Liderazgo Efectivo</title>
+  <style>
+    body { 
+      font-family: system-ui, sans-serif; 
+      text-align: center; 
+      padding: 2rem; 
+      background: #fafafa; 
+    }
+    h1 { color: #2c3e50; margin-bottom: 0.5rem; }
+    h2 { color: #c0392b; margin-top: 0; }
+    .countdown { 
+      font-size: 2.2rem; 
+      font-weight: bold; 
+      margin: 2rem 0; 
+      color: #c0392b; 
+    }
+    .note { color: #555; margin-top: 1rem; }
+    footer { margin-top: 3rem; font-size: 0.85rem; color: #777; }
+  </style>
+</head>
+<body>
+  <h1>Diplomado Liderazgo Efectivo II</h1>
+  <h2>Entrega final: 15 de septiembre de 2025</h2>
+  <p>Revisa tu progreso y organiza tus pendientes. El tiempo se acaba…</p>
+
+  <div class="countdown" id="countdown">Cargando…</div>
+
+  <p class="note">La puntualidad en la entrega es parte del compromiso con tu proceso.</p>
+
+  <footer>
+    © 2025 Guerreros de la Luz · <a href="#">Aviso de privacidad</a>
+  </footer>
+
+  <script>
+    // Fecha límite fija: 15 de septiembre 2025, 23:59
+    const deadline = new Date("2025-09-15T23:59:59").getTime();
+    const countdownEl = document.getElementById("countdown");
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = deadline - now;
+
+      if (distance <= 0) {
+        countdownEl.textContent = "¡El plazo de entrega ha terminado!";
+        countdownEl.style.color = "#e74c3c";
+        return;
+      }
+
+      const days = Math.floor(distance / (1000*60*60*24));
+      const hours = Math.floor((distance % (1000*60*60*24)) / (1000*60*60));
+      const minutes = Math.floor((distance % (1000*60*60)) / (1000*60));
+      const seconds = Math.floor((distance % (1000*60)) / 1000);
+
+      countdownEl.textContent = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+
+      if (days <= 3) countdownEl.style.color = "#e74c3c";
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+  </script>
+</body>
+</html>
